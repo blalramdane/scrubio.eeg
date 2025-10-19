@@ -266,76 +266,129 @@ const PRODUCTS_PER_PAGE = 8;
 let state = { query:'', sort:'featured', color:'', priceMin:null, priceMax:null, page:1 };
 
 function uniqueColors() {
-    const set = new Set();
-    Object.values(products).forEach(p => (p.colors||[]).forEach(c => set.add(c.name)));
-    return Array.from(set);
+    const colors = new Map();
+    Object.values(products).forEach(p => {
+        (p.colors || []).forEach(c => {
+            if (!colors.has(c.name)) {
+                colors.set(c.name, c.code);
+            }
+        });
+    });
+    return Array.from(colors, ([name, code]) => ({ name, code }));
 }
-function applyFiltersList() {
-    let list = Object.values(products);
-    if (state.query) {
-        const q = state.query.trim().toLowerCase();
-        list = list.filter(p => (p.name + ' ' + (p.description||'')).toLowerCase().includes(q));
+
+function initProductControls() {
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const colorSwatchesContainer = document.getElementById('colorFilterSwatches');
+    const minSlider = document.getElementById('priceMinSlider');
+    const maxSlider = document.getElementById('priceMaxSlider');
+    const sliderRange = document.getElementById('priceSliderRange');
+    const minValEl = document.getElementById('priceMinVal');
+    const maxValEl = document.getElementById('priceMaxVal');
+
+    // --- General listeners ---
+    if (searchInput) {
+        let searchTimeout;
+        searchInput.addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                state.query = e.target.value;
+                renderProducts(1);
+            }, 300);
+        });
     }
-    if (state.color) list = list.filter(p => (p.colors||[]).some(c => c.name === state.color));
-    if (state.priceMin !== null) list = list.filter(p => p.price >= state.priceMin);
-    if (state.priceMax !== null) list = list.filter(p => p.price <= state.priceMax);
-    if (state.sort === 'price-asc') list.sort((a,b)=>a.price-b.price);
-    else if (state.sort === 'price-desc') list.sort((a,b)=>b.price-a.price);
-    else if (state.sort === 'rating-desc') list.sort((a,b)=> (b.rating||0)-(a.rating||0));
-    return list;
-}
-function renderProductCard(prod) {
-    const div = document.createElement('div'); div.className='product-card'; div.dataset.productId = prod.id;
-    div.innerHTML = `
-        <div class="product-image-container" role="button" tabindex="0">
-            <img src="${escapeHtml(Object.values(prod.images)[0] ? Object.values(prod.images)[0][0] : '')}" alt="${escapeHtml(prod.name)}" class="product-image"/>
-            ${prod.badge?`<span class="product-badge">${escapeHtml(prod.badge)}</span>`:''}
-            <button class="wishlist-button" title="أضف للمفضلة">♡</button>
-        </div>
-        <div class="product-info">
-            <div class="product-rating">${renderStars(prod.rating)} <span style="color:#94A3B8">(${prod.reviews||0})</span></div>
-            <h3 class="product-name">${escapeHtml(prod.name)}</h3>
-            <div class="product-price"><span class="current-price">$${prod.price.toFixed(2)}</span></div>
-            <div class="product-actions-inline">
-                <a class="add-to-cart-btn view-page" href="${location.pathname}?product=${prod.id}">صفحة المنتج</a>
-                <button class="add-to-cart-btn secondary quick-add">أضف للسلة</button>
-            </div>
-        </div>
-    `;
-    div.querySelector('.product-image-container').addEventListener('click', ()=>openProduct(prod.id));
-    div.querySelector('.view-page').addEventListener('click', ()=>{}); // normal link
-    div.querySelector('.quick-add').addEventListener('click', ()=> addToCart(prod.id));
-    return div;
-}
-function renderProducts(page=1) {
-    state.page = page;
-    const grid = document.getElementById('productsGrid'); const pagination = document.getElementById('pagination');
-    if (!grid || !pagination) return;
-    grid.innerHTML = '';
-    const filtered = applyFiltersList();
-    const total = filtered.length;
-    const pages = Math.max(1, Math.ceil(total / PRODUCTS_PER_PAGE));
-    const start = (page-1)*PRODUCTS_PER_PAGE;
-    const pageItems = filtered.slice(start, start + PRODUCTS_PER_PAGE);
-    pageItems.forEach(p => grid.appendChild(renderProductCard(p)));
-    pagination.innerHTML = '';
-    if (pages > 1) {
-        for (let i=1;i<=pages;i++){
-            const btn = document.createElement('button'); btn.className='page-btn' + (i===page ? ' active' : ''); btn.textContent = i;
-            btn.addEventListener('click', ()=> renderProducts(i));
-            pagination.appendChild(btn);
+
+    if (sortSelect) {
+        sortSelect.addEventListener('change', (e) => {
+            state.sort = e.target.value;
+            renderProducts(1);
+        });
+    }
+
+    // --- Color Swatches ---
+    if (colorSwatchesContainer) {
+        const colors = uniqueColors();
+        // Add 'All' button
+        const allBtn = document.createElement('button');
+        allBtn.className = 'color-swatch all-colors active';
+        allBtn.title = 'كل الألوان';
+        allBtn.dataset.color = '';
+        allBtn.innerHTML = '<span>All</span>';
+        colorSwatchesContainer.appendChild(allBtn);
+
+        colors.forEach(color => {
+            const swatch = document.createElement('button');
+            swatch.className = 'color-swatch';
+            swatch.title = color.name;
+            swatch.style.backgroundColor = color.code;
+            swatch.dataset.color = color.name;
+            colorSwatchesContainer.appendChild(swatch);
+        });
+
+        colorSwatchesContainer.addEventListener('click', (e) => {
+            const swatch = e.target.closest('.color-swatch');
+            if (!swatch) return;
+
+            colorSwatchesContainer.querySelector('.active').classList.remove('active');
+            swatch.classList.add('active');
+            state.color = swatch.dataset.color;
+            renderProducts(1);
+        });
+    }
+
+    // --- Price Slider ---
+    if (minSlider && maxSlider && sliderRange && minValEl && maxValEl) {
+        const allPrices = Object.values(products).map(p => p.price);
+        const absMin = Math.min(...allPrices);
+        const absMax = Math.max(...allPrices);
+        let debounceTimeout;
+
+        minSlider.min = absMin;
+        minSlider.max = absMax;
+        maxSlider.min = absMin;
+        maxSlider.max = absMax;
+        minSlider.value = absMin;
+        maxSlider.value = absMax;
+
+        function updateSliderView() {
+            const min = parseFloat(minSlider.value);
+            const max = parseFloat(maxSlider.value);
+            
+            // Ensure sliders don't cross
+            if (min > max - 1) {
+                if (this === minSlider) {
+                    minSlider.value = max - 1;
+                } else {
+                    maxSlider.value = min + 1;
+                }
+            }
+
+            const minPercent = ((minSlider.value - absMin) / (absMax - absMin)) * 100;
+            const maxPercent = ((maxSlider.value - absMin) / (absMax - absMin)) * 100;
+
+            sliderRange.style.left = `${minPercent}%`;
+            sliderRange.style.width = `${maxPercent - minPercent}%`;
+            minValEl.textContent = `${Math.floor(min)}`;
+            maxValEl.textContent = `${Math.ceil(max)}`;
         }
+
+        function onSliderInput(e) {
+            updateSliderView.call(e.target);
+            clearTimeout(debounceTimeout);
+            debounceTimeout = setTimeout(() => {
+                state.priceMin = parseFloat(minSlider.value);
+                state.priceMax = parseFloat(maxSlider.value);
+                renderProducts(1);
+            }, 250);
+        }
+
+        minSlider.addEventListener('input', onSliderInput);
+        maxSlider.addEventListener('input', onSliderInput);
+
+        // Initial render
+        updateSliderView();
     }
-}
-function initProductControls(){
-    const search = document.getElementById('searchInput'); const sort = document.getElementById('sortSelect');
-    const color = document.getElementById('colorFilter'); const priceMin = document.getElementById('priceMin'); const priceMax = document.getElementById('priceMax');
-    if (color){ color.innerHTML = '<option value="">كل الألوان</option>'; uniqueColors().forEach(c=>{ const opt=document.createElement('option'); opt.value=c; opt.textContent=c; color.appendChild(opt); }); }
-    if (search){ let t; search.addEventListener('input', (e)=>{ clearTimeout(t); t = setTimeout(()=>{ state.query = e.target.value; renderProducts(1); }, 300); }); }
-    if (sort) sort.addEventListener('change', (e)=>{ state.sort = e.target.value; renderProducts(1); });
-    if (color) color.addEventListener('change', (e)=>{ state.color = e.target.value; renderProducts(1); });
-    if (priceMin) priceMin.addEventListener('change', (e)=>{ state.priceMin = e.target.value ? Number(e.target.value) : null; renderProducts(1); });
-    if (priceMax) priceMax.addEventListener('change', (e)=>{ state.priceMax = e.target.value ? Number(e.target.value) : null; renderProducts(1); });
 }
 
 /* ===== Cart modal open/close (global) ===== */

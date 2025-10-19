@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic V-Neck Scrub Set</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --text-color: #333;
+            --light-gray: #f8f9fa;
+            --border-color: #dee2e6;
+        }
+        body {
+            font-family: 'Almarai', sans-serif;
+            margin: 0;
+            background-color: #fff;
+            color: var(--text-color);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .product-page {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .product-gallery, .product-details {
+            flex: 1;
+            min-width: 320px;
+        }
+        .product-gallery {
+            order: 2;
+        }
+        .product-details {
+            order: 1;
+        }
+        .main-image img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .thumbnails {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        .thumbnails img {
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            transition: border-color 0.3s;
+        }
+        .thumbnails img.active {
+            border-color: var(--primary-color);
+        }
+        .breadcrumbs {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+        .breadcrumbs a {
+            color: #6c757d;
+            text-decoration: none;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .product-price {
+            font-size: 1.75rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            color: #000;
+        }
+        .options-label {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .color-swatches {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px var(--border-color);
+            transition: box-shadow 0.2s;
+        }
+        .swatch.active {
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+        .size-selector {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .quantity-selector input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            border-left: none;
+            border-right: none;
+            padding: 0.75rem 0;
+        }
+        .quantity-selector button {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border-color);
+            background-color: var(--light-gray);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            background-color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 2rem;
+        }
+        .add-to-cart-btn:hover {
+            background-color: #333;
+        }
+        .info-accordion .accordion-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+        .accordion-header {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: right;
+            padding: 1rem 0;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 1rem;
+        }
+        .related-products {
+            margin-top: 4rem;
+        }
+        .related-products h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .related-product-card {
+            text-align: center;
+        }
+        .related-product-card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 992px) {
+            .product-gallery { order: 1; }
+            .product-details { order: 2; }
+        }
+        @media (max-width: 768px) {
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="product-page">
+        <div class="product-gallery">
+            <div class="main-image">
+                <img id="mainProductImage" src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800" alt="Main scrub set image">
+            </div>
+            <div class="thumbnails">
+                <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400" alt="Thumbnail 1" class="thumbnail active">
+                <img src="https://images.unsplash.com/photo-1580281657527-5f0e7f0f7b68?w=400" alt="Thumbnail 2" class="thumbnail">
+                <img src="https://images.unsplash.com/photo-1631217868285-f4c04f180d5c?w=400" alt="Thumbnail 3" class="thumbnail">
+            </div>
+        </div>
+        <div class="product-details">
+            <div class="breadcrumbs">
+                <a href="#">الرئيسية</a> / <a href="#">سكرابز</a> / <span>Classic V-Neck Set</span>
+            </div>
+            <h1 class="product-title">Classic V-Neck Scrub Set</h1>
+            <div class="product-price">$34.99</div>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent vitae eros eget tellus tristique bibendum. Donec rutrum sed sem quis venenatis.</p>
+            
+            <div class="options">
+                <div class="color-option">
+                    <label class="options-label">اللون:</label>
+                    <div class="color-swatches">
+                        <div class="swatch active" style="background-color: #1E5F9B;" data-color="navy"></div>
+                        <div class="swatch" style="background-color: #4CD4C8;" data-color="mint"></div>
+                        <div class="swatch" style="background-color: #FF6B6B;" data-color="coral"></div>
+                        <div class="swatch" style="background-color: #333;" data-color="charcoal"></div>
+                    </div>
+                </div>
+                <div class="size-option">
+                    <label for="size" class="options-label">المقاس:</label>
+                    <select id="size" class="size-selector">
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                    </select>
+                </div>
+                <div class="quantity-option">
+                    <label for="quantity" class="options-label">الكمية:</label>
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" data-action="decrease">-</button>
+                        <input type="text" id="quantity" value="1" readonly>
+                        <button class="quantity-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="add-to-cart-btn">أضف إلى السلة</button>
+
+            <div class="info-accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>وصف المنتج</span>
+                        <span>+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>دليل المقاسات</span>
+                        <span>+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>جدول المقاسات يوضع هنا.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>الشحن والإرجاع</span>
+                        <span>+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>تفاصيل سياسة الشحن والإرجاع توضع هنا.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="related-products">
+        <h2>منتجات ذات صلة</h2>
+        <div class="related-grid">
+            <div class="related-product-card">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400" alt="Related Product 1">
+                <h4>Men's V-Neck Scrub Top</h4>
+                <p>$29.99</p>
+            </div>
+            <div class="related-product-card">
+                <img src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?w=400" alt="Related Product 2">
+                <h4>Women's Fitted Scrub Top</h4>
+                <p>$39.99</p>
+            </div>
+            <div class="related-product-card">
+                <img src="https://images.unsplash.com/photo-1592878841018-0a655bd3f9a6?w=400" alt="Related Product 3">
+                <h4>Professional Scrub Set</h4>
+                <p>$79.99</p>
+            </div>
+            <div class="related-product-card">
+                <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400" alt="Related Product 4">
+                <h4>Scrub Pants</h4>
+                <p>$45.00</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Image gallery
+        const mainImage = document.getElementById('mainProductImage');
+        const thumbnails = document.querySelectorAll('.thumbnail');
+
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                thumbnails.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                mainImage.src = this.src.replace('w=400', 'w=800');
+            });
+        });
+
+        // Color swatches
+        const swatches = document.querySelectorAll('.swatch');
+        swatches.forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                swatches.forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Quantity selector
+        const quantityInput = document.getElementById('quantity');
+        const quantityBtns = document.querySelectorAll('.quantity-btn');
+        quantityBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                let currentValue = parseInt(quantityInput.value);
+                if (this.dataset.action === 'increase') {
+                    quantityInput.value = currentValue + 1;
+                } else if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                }
+            });
+        });
+
+        // Accordion
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const symbol = this.querySelector('span:last-child');
+                
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    content.style.padding = "0 1rem";
+                    symbol.textContent = '+';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    content.style.padding = "1rem";
+                    symbol.textContent = '-';
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Scrubio.eg - Premium Medical Apparel | زي طبي فاخر للمحترفين">
+	<title>Scrubio.eg - Premium Medical Apparel</title>
+
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+	<!-- External stylesheet (core styles) -->
+	<link rel="stylesheet" href="stylee.css">
+
+
+
+
+</head>
+<body>
+	<!-- Header -->
+	<header class="header" id="header">
+		<nav class="nav-container">
+			<a href="#" class="logo">
+				<span class="logo-icon">⚕️</span>
+				<div>
+					<div style="line-height: 1;">SCRUBIO.EG</div>
+					<div style="font-size: 0.5rem; font-weight: 400; color: #64748B;">Medical Apparel</div>
+				</div>
+			</a>
+			
+			<ul class="nav-menu">
+				<li><a href="#" class="nav-link">الرئيسية</a></li>
+				<li><a href="#products" class="nav-link">المتجر</a></li>
+				<li><a href="#about" class="nav-link">من نحن</a></li>
+				<li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+			</ul>
+			
+			<div class="nav-actions">
+				<button class="icon-button">🔍</button>
+				<button class="icon-button">👤</button>
+				<button id="cartBtn" class="icon-button cart-icon" aria-haspopup="dialog" aria-controls="cartModal" aria-expanded="false">
+					🛒
+					<span class="cart-badge" id="cartBadge">0</span>
+				</button>
+			</div>
+		</nav>
+	</header>
+
+	<!-- Hero Section -->
+	<section class="hero">
+		<div class="hero-content">
+			<div class="hero-logo">
+				<div class="hero-logo-icon">⚕️</div>
+				<h1 class="hero-logo-text">SCRUBIO.EG</h1>
+				<p class="hero-tagline">Premium Medical Apparel</p>
+			</div>
+			
+			<div class="hero-divider"></div>
+			
+			<h2 class="hero-title">Where Comfort Meets Professionalism</h2>
+			
+			<p class="hero-description">
+			 اكتشف مجموعتنا من السكرابز الطبية الفاخرة المصممة بواسطة محترفي الرعاية الصحية،
+			 لمحترفي الرعاية الصحية
+			</p>
+			
+			<div class="hero-cta">
+				<button class="btn-glass">تسوق للنساء</button>
+				<button class="btn-glass">تسوق للرجال</button>
+				<button class="btn-glass">عرض الكل</button>
+			</div>
+			
+			<div class="trust-badge">
+				<div class="stars">★★★★★</div>
+				<span>موثوق من قبل أكثر من 10,000+ محترف رعاية صحية</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===== Product Categories Section ===== -->
+<section class="section categories-section">
+    <div class="container">
+        <h2 class="section-title">تصفح أقسامنا</h2>
+        <div class="category-grid">
+            <div class="category-card category-card-tops">
+                <div class="category-content">
+                    <h3>Tops</h3>
+                    <p>Comfortable and stylish tops for every medical professional.</p>
+                    <a href="#products" class="btn-outline">تسوق الآن</a>
+                </div>
+            </div>
+            <div class="category-card category-card-pants">
+                <div class="category-content">
+                    <h3>Pants</h3>
+                    <p>Durable and flexible pants designed for long shifts.</p>
+                    <a href="#products" class="btn-outline">تسوق الآن</a>
+                </div>
+            </div>
+            <div class="category-card category-card-scrubs">
+                <div class="category-content">
+                    <h3>Scrubs</h3>
+                    <p>Complete scrub sets for a professional and polished look.</p>
+                    <a href="#products" class="btn-outline">تسوق الآن</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products: dynamic controls + grid -->
+<section class="section" id="products">
+	<div class="container">
+		<h2 class="section-title">جميع المنتجات</h2>
+
+		<!-- Controls: Search / Sort / Filters -->
+		<div class="products-controls">
+			<div class="search-wrap">
+				<input id="searchInput" type="search" placeholder="ابحث عن منتج أو وصف..." aria-label="بحث عن منتج" />
+			</div>
+
+			<div class="filters-wrap">
+                <!-- Sort dropdown remains -->
+                <div class="filter-group">
+                    <label for="sortSelect">الترتيب حسب</label>
+                    <select id="sortSelect" aria-label="ترتيب">
+                        <option value="featured">المميزة</option>
+                        <option value="price-asc">السعر: من الأقل</option>
+                        <option value="price-desc">السعر: من الأعلى</option>
+                        <option value="rating-desc">الأعلى تقييماً</option>
+                    </select>
+                </div>
+
+                <!-- New Color Swatches Filter -->
+                <div class="filter-group">
+                    <label>اللون</label>
+                    <div id="colorFilterSwatches" class="color-swatches-container">
+                        <!-- Color swatches will be dynamically inserted here by JS -->
+                    </div>
+                </div>
+
+                <!-- New Price Range Slider -->
+                <div class="filter-group price-filter">
+                    <label>نطاق السعر</label>
+                    <div id="priceSlider" class="price-slider">
+                        <div class="price-slider-track"></div>
+                        <div class="price-slider-range" id="priceSliderRange"></div>
+                        <input type="range" id="priceMinSlider" class="price-slider-thumb" min="0" max="100" value="0">
+                        <input type="range" id="priceMaxSlider" class="price-slider-thumb" min="0" max="100" value="100">
+                    </div>
+                    <div class="price-slider-values">
+                        <span id="priceMinVal">$0</span>
+                        <span>-</span>
+                        <span id="priceMaxVal">$100</span>
+                    </div>
+                </div>
+            </div>
+		</div>
+
+		<!-- Products Grid (rendered by JS) -->
+		<div class="products-grid" id="productsGrid" aria-live="polite">
+			<!-- static preview cards (will be replaced by JS on load) -->
+			<div class="product-card" data-product-id="1">
+				<div class="product-image-container" role="button" tabindex="0">
+					<img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400&h=500&fit=crop" alt="Classic Medical Scrub Top" class="product-image"/>
+					<span class="product-badge">Best seller</span>
+				</div>
+				<div class="product-info">
+					<div class="product-rating">★★★★☆ <span style="color:#94A3B8">(124)</span></div>
+					<h3 class="product-name">Classic Medical Scrub Top</h3>
+					<div class="product-price"><span class="current-price">$34.99</span></div>
+					<div class="product-actions-inline">
+						<a class="add-to-cart-btn view-page" href="?product=1">عرض المنتج</a>
+						<button class="add-to-cart-btn secondary quick-add" onclick="addToCart(1)">أضف للسلة</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="product-card" data-product-id="2">
+				<div class="product-image-container" role="button" tabindex="0">
+					<img src="https://images.unsplash.com/photo-1631217868285-f4c04f180d5c?w=400&h=500&fit=crop" alt="Professional Scrub Set" class="product-image"/>
+				</div>
+				<div class="product-info">
+					<div class="product-rating">★★★★★ <span style="color:#94A3B8">(89)</span></div>
+					<h3 class="product-name">Professional Scrub Set</h3>
+					<div class="product-price"><span class="current-price">$79.99</span></div>
+					<div class="product-actions-inline">
+						<a class="add-to-cart-btn view-page" href="?product=2">عرض المنتج</a>
+						<button class="add-to-cart-btn secondary quick-add" onclick="addToCart(2)">أضف للسلة</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="product-card" data-product-id="3">
+				<div class="product-image-container" role="button" tabindex="0">
+					<img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=500&fit=crop" alt="Men's V-Neck Scrub Top" class="product-image"/>
+				</div>
+				<div class="product-info">
+					<div class="product-rating">★★★★☆ <span style="color:#94A3B8">(56)</span></div>
+					<h3 class="product-name">Men's V-Neck Scrub Top</h3>
+					<div class="product-price"><span class="current-price">$29.99</span></div>
+					<div class="product-actions-inline">
+						<a class="add-to-cart-btn view-page" href="?product=3">عرض المنتج</a>
+						<button class="add-to-cart-btn secondary quick-add" onclick="addToCart(3)">أضف للسلة</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="product-card" data-product-id="4">
+				<div class="product-image-container" role="button" tabindex="0">
+					<img src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?w=400&h=500&fit=crop" alt="Women's Fitted Scrub Top" class="product-image"/>
+				</div>
+				<div class="product-info">
+					<div class="product-rating">★★★★★ <span style="color:#94A3B8">(91)</span></div>
+					<h3 class="product-name">Women's Fitted Scrub Top</h3>
+					<div class="product-price"><span class="current-price">$39.99</span></div>
+					<div class="product-actions-inline">
+						<a class="add-to-cart-btn view-page" href="?product=4">عرض المنتج</a>
+						<button class="add-to-cart-btn secondary quick-add" onclick="addToCart(4)">أضف للسلة</button>
+					</div>
+				</div>
+			</div>
+			<!-- end static preview cards -->
+		</div>
+
+		<!-- Pagination -->
+		<nav class="pagination" id="pagination" aria-label="ترقيم الصفحات"></nav>
+	</div>
+</section>
+
+    <!-- Features: professional "Why choose" section (refactored) -->
+    <section class="section why-choose" aria-labelledby="why-title">
+        <div class="container">
+            <h2 id="why-title" class="section-title">لماذا تختار Scrubio.eg؟</h2>
+            <p class="lead" style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+                ملابس طبية مصمّمة للعمل الحقيقي — مريحة طوال اليوم، عملية، وتتميّز بجودة صناعية. نوفّر حلولاً فردية ومؤسسية تلائم احتياجات الطواقم الطبية.
+            </p>
+
+            <div class="features-grid-3-col">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="64" height="64">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        </svg>
+                    </div>
+                    <h4>أقمشة أداء عالي</h4>
+                    <p class="muted">مقاومة للميكروبات، سريعة التجفيف، ومصمّمة لتحمّل الغسيل المتكرر.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="64" height="64">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                    </div>
+                    <h4>تصميم عملي معتمد</h4>
+                    <p class="muted">تصاميم مجرّبة مع محترفين لتحسين الحركة والراحة أثناء العمل.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="64" height="64">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286zm0 13.036h.008v.008h-.008v-.008z" />
+                        </svg>
+                    </div>
+                    <h4>معايير تصنيع صارمة</h4>
+                    <p class="muted">فحوصات جودة لكل دفعة لضمان تناسق الخياطة والمتانة.</p>
+                </div>
+            </div>
+
+            <div class="why-cta" style="justify-content: center; margin-top: 2rem;">
+                <a class="btn-glass" href="#products">اكتشف الجودة بنفسك</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="section trust-bar">
+        <div class="container">
+            <div class="trust-bar-grid">
+                <div class="trust-item">
+                    <div class="trust-number">98%</div>
+                    <div class="trust-label">رضا العملاء</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">10K+</div>
+                    <div class="trust-label">عملاء</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">30-Day</div>
+                    <div class="trust-label">ضمان الجودة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مكوّن "من نحن" — تم تحديثه ليصبح أكثر احترافية -->
+    <section id="about" class="about-hero" aria-labelledby="about-title">
+        <div class="container">
+            <div class="about-hero-inner">
+                <div class="hero-text">
+                    <h2 id="about-title">من نحن</h2>
+                    <p class="lead">نحن SCRUBIO.EG — نصمم زيًا طبيًا يجمع بين الراحة، الأداء، والمظهر المهني. نعمل مع فرق طبية لضمان أن كل قطعة تُصنع لتدعم عملك اليومي.</p>
+                    <div class="stats-inline" aria-hidden="false">
+                        <div class="stat-mini">
+                            <div class="stat-number">10K+</div>
+                            <div class="stat-label">عملاء سعداء</div>
+                        </div>
+                        <div class="stat-mini">
+                            <div class="stat-number">250</div>
+                            <div class="stat-label">شركاء مؤسسات</div>
+                        </div>
+                        <div class="stat-mini">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">معدل رضا</div>
+                        </div>
+                    </div>
+                    <div class="hero-cta" style="margin-top:1rem;">
+                        <a class="btn-glass" href="#products">تسوق الآن</a>
+                        <a class="btn-outline" href="mailto:support@scrubio.eg">اطلب عينة</a>
+                    </div>
+                </div>
+
+                <div class="hero-graphic" aria-hidden="true">
+                    <!-- تحديث الرسم التوضيحي ليتضمن بطاقة منتج + موجات احترافية -->
+                    <svg class="scrub-illus" viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="g1" x1="0" x2="1">
+                                <stop offset="0" stop-color="#1E5F9B"/>
+                                <stop offset="1" stop-color="#2C9FAD"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="20" y="30" rx="18" ry="18" width="380" height="260" fill="url(#g1)" opacity="0.98"/>
+                        <g transform="translate(48,58)" fill="#fff" opacity="0.95">
+                            <rect x="28" y="8" width="110" height="18" rx="6"/>
+                            <rect x="28" y="36" width="220" height="18" rx="8"/>
+                            <rect x="28" y="64" width="160" height="16" rx="6"/>
+                        </g>
+                    </svg>
+
+                    <div class="floating-blob blob-a" aria-hidden="true"></div>
+                    <div class="floating-blob blob-b" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <!-- "ماذا نفعل" — نقاط قصيرة ومهنية -->
+            <div class="what-we-do">
+                <div class="what-card reveal">
+                    <div class="what-icon">🧵</div>
+                    <h4>تصميم مبني على البيانات</h4>
+                    <p>نماذج تم اختبارها مع محترفين لضمان الحركة والراحة.</p>
+                </div>
+                <div class="what-card reveal">
+                    <div class="what-icon">🛡️</div>
+                    <h4>معايير جودة صارمة</h4>
+                    <p>أقمشة مقاومة للميكروبات وتتحمل الغسيل المتكرر.</p>
+                </div>
+                <div class="what-card reveal">
+                    <div class="what-icon">🚚</div>
+                    <h4>سلاسل توريد موثوقة</h4>
+                    <p>شحن سريع وخيارات للشركات والمستشفيات.</p>
+                </div>
+            </div>
+
+            <!-- شهادات العملاء (Carousel بسيط) -->
+            <div class="testimonials">
+                <h3 class="section-subtitle">ماذا يقول عملاؤنا</h3>
+                <div class="testimonial-track" id="testimonialTrack" aria-live="polite">
+                    <blockquote class="testimonial active">
+                        <p>“الراحة وجودة الخياطة جعلتنا نوصي بها لطاقمنا بأكمله.”</p>
+                        <cite>— مستشفى النور</cite>
+                    </blockquote>
+                    <blockquote class="testimonial">
+                        <p>“تجربة شراء ممتازة ودعم سريع من الفريق.”</p>
+                        <cite>— د. أمينة</cite>
+                    </blockquote>
+                    <blockquote class="testimonial">
+                        <p>“أقمشة ممتازة تحتفظ بملمسها بعد عدة غسلات.”</p>
+                        <cite>— مركز الرعاية المتقدمة</cite>
+                    </blockquote>
+                </div>
+                <div class="testimonial-controls">
+                    <button aria-label="سابق" id="testPrev" class="icon-button">‹</button>
+                    <button aria-label="التالي" id="testNext" class="icon-button">›</button>
+                </div>
+            </div>
+
+            <!-- Timeline مختصر -->
+            <div class="timeline compact reveal" aria-hidden="false">
+                <div class="timeline-item"><strong>2018</strong> البداية — هدفنا الجودة والراحة.</div>
+                <div class="timeline-item"><strong>2020</strong> تطوير منتجات مقاومة للميكروبات.</div>
+                <div class="timeline-item"><strong>2023</strong> شراكات مؤسسية وتوسّع السوق.</div>
+            </div>
+        </div>
+    </section>
+    <!-- نهاية تحديث "من نحن" -->
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-title">SCRUBIO.EG</h3>
+                    <p class="footer-text">
+                        نوفر أفضل الزي الطبي الفاخر للمحترفين في مجال الرعاية الصحية.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1rem;">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#products">المتجر</a></li>
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1rem;">خدمة العملاء</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">معلومات الشحن</a></li>
+                        <li><a href="#">الإرجاع</a></li>
+                        <li><a href="#">دليل المقاسات</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1rem;">تواصل معنا</h4>
+                    <p class="footer-text" style="margin-bottom: 0.5rem;">📧 support@scrubio.eg</p>
+                    <p class="footer-text" style="margin-bottom: 0.5rem;">📞 +20 123 456 7890</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem; font-size: 1.5rem;">
+                        <a href="#" class="footer-text">📘</a>
+                        <a href="#" class="footer-text">📷</a>
+                        <a href="#" class="footer-text">🐦</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 Scrubio.eg. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نهاية المحتوى الرئيسي -->
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+        <div class="cart-overlay" data-close="true"></div>
+        <aside class="cart-panel" role="document">
+            <header class="cart-header">
+                <h3 id="cartTitle">سلة المشتريات</h3>
+                <button class="icon-button" id="closeCart" aria-label="إغلاق">✕</button>
+            </header>
+            <div class="cart-body">
+                <ul id="cartItemsList" class="cart-items">
+                    <!-- items rendered here -->
+                </ul>
+                <div class="cart-empty" id="cartEmpty">لم تقم بإضافة منتجات بعد.</div>
+            </div>
+            <footer class="cart-footer">
+                <div class="cart-total">الإجمالي: <span id="cartTotal">$0.00</span></div>
+                <div class="cart-actions">
+                    <button class="btn-outline" id="continueShopping">متابعة التسوق</button>
+                    <button class="btn-glass" id="checkoutBtn">الدفع</button>
+                </div>
+            </footer>
+        </aside>
+    </div>
+
+    <!-- Product Detail Modal (single-page product view) -->
+<div id="productModal" class="product-modal" role="dialog" aria-modal="true" aria-labelledby="productTitle" hidden>
+	<div class="product-overlay" data-close="true"></div>
+	<aside class="product-panel" role="document">
+		<header class="product-header">
+			<h3 id="productTitle">اسم المنتج</h3>
+			<button class="icon-button" id="closeProductModal" aria-label="إغلاق">✕</button>
+		</header>
+
+		<!-- بداية البطاقة الاحترافية -->
+		<div class="product-body">
+			<div class="product-gallery">
+				<div class="gallery-left">
+					<img id="productImageMain" src="" alt="" class="product-main-img" />
+					<div id="productThumbs" class="product-thumbs" aria-hidden="false"></div>
+				</div>
+				<div class="gallery-right">
+					<div id="productBadge" class="product-badge-right"></div>
+					<div id="productModalRating" class="product-modal-rating" aria-hidden="true"></div>
+					<div class="product-price" id="productPrice">$0.00</div>
+					<div id="productSKU" class="product-sku muted"></div>
+					<p id="productDescription" class="muted product-desc"></p>
+
+					<div class="product-options">
+						<div class="option-group">
+							<label>اللون</label>
+							<div id="colorSwatches" class="color-swatches"></div>
+						</div>
+						<div class="option-group">
+							<label for="sizeSelect">المقاس</label>
+							<select id="sizeSelect"></select>
+						</div>
+						<div class="option-group">
+							<label>الكمية</label>
+							<input id="qtyInput" type="number" min="1" value="1" />
+						</div>
+						<div id="productAvailability" class="product-availability muted"></div>
+					</div>
+
+					<div class="product-actions">
+						<button class="btn-glass" id="modalAddToCart">أضف للسلة</button>
+						<button class="btn-outline" id="buyNowBtn">اشترِ الآن</button>
+					</div>
+
+					<!-- مواصفات ومعلومات إضافية -->
+					<ul id="productFeatures" class="product-features"></ul>
+					<div class="product-meta-row">
+						<div><strong>المادة:</strong> <span id="productMaterial" class="muted"></span></div>
+						<div><strong>العناية:</strong> <span id="productCare" class="muted"></span></div>
+					</div>
+				</div>
+			</div>
+
+			<!-- منتجات ذات صلة بسيطة -->
+			<section class="related-products" aria-label="منتجات ذات صلة">
+				<h4 class="section-subtitle">منتجات مشابهة</h4>
+				<div id="relatedProducts" class="related-track"></div>
+			</section>
+		</div>
+		<!-- نهاية البطاقة الاحترافية -->
+	</aside>
+</div>
+
+    <!-- ملاحظة: تم دمج صفحات المنتج والـ checkout داخل هذا الملف.
+     لا توجد مراجع لـ product.html أو checkout.html الآن.
+     استخدم روابط من الشكل ?product=ID لفتح صفحة المنتج داخل نفس الملف،
+     و #checkout لفتح واجهة الخروج المدمجة. -->
+
+
+
+	<!-- load main scripts (existing behavior) -->
+	<script src="scripts.js"></script>
+
+
+
+
+
+
+
+
+
+<!-- إضافة حاوية إشعارات للـ toast -->
+<!-- ضع هذا داخل <body> قرب نهاية الملف (قبل تحميل السكربتات) -->
+<div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<!-- mobile menu overlay and sidebar -->
+<div id="mobileOverlay" aria-hidden="true"></div>
+<aside id="mobileSidebar" role="dialog" aria-modal="true" aria-labelledby="msTitle" tabindex="-1">
+	<div class="ms-header">
+		<h4 id="msTitle">القائمة</h4>
+		<button class="ms-close" id="msClose" aria-label="إغلاق القائمة">✕</button>
+	</div>
+
+	<nav class="ms-links" aria-label="روابط الصفحة">
+		<a href="#" class="ms-link" data-target="home"><span class="ms-icon">🏠</span><span>الرئيسية</span></a>
+		<a href="#products" class="ms-link" data-target="products"><span class="ms-icon">🛍️</span><span>المتجر</span></a>
+		<a href="#about" class="ms-link" data-target="about"><span class="ms-icon">ℹ️</span><span>من نحن</span></a>
+		<a href="#contact" class="ms-link" data-target="contact"><span class="ms-icon">📞</span><span>اتصل بنا</span></a>
+		<hr style="border:none;border-top:1px solid #eef4f8;margin:.6rem 0;">
+		<a href="mailto:business@scrubio.eg" class="ms-link"><span class="ms-icon">📧</span><span>طلب عرض للشركات</span></a>
+	</nav>
+
+	<div class="ms-cta">
+		<a href="#products" class="btn btn-glass">تصفح المنتجات</a>
+		<a href="mailto:support@scrubio.eg" class="btn btn-outline">مساعدة</a>
+	</div>
+</aside>
+
+<!-- Insert: mobile footer bar -->
+<nav id="mobileFooter" role="navigation" aria-label="شريط الهاتف">
+	<a href="#" class="mf-button" data-target="home"><span class="icon">🏠</span><span>الرئيسية</span></a>
+	<a href="#products" class="mf-button"><span class="icon">🛍️</span><span>المتجر</span></a>
+	<a href="#about" class="mf-button"><span class="icon">ℹ️</span><span>من نحن</span></a>
+	<a href="#contact" class="mf-button"><span class="icon">📞</span><span>اتصل</span></a>
+	<button id="mobileMenuBtn" class="mf-button" aria-haspopup="true" aria-expanded="false"><span class="icon">☰</span><span>القائمة</span></button>
+</nav>
+
+</body>
+</html>
