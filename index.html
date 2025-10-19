@@ -14,9 +14,204 @@
 	<!-- External stylesheet (core styles) -->
 	<link rel="stylesheet" href="stylee.css">
 
+<<<<<<< HEAD
 
 
 
+=======
+	<!-- ===== product & checkout specific styles (مضافة داخل نفس الملف) ===== -->
+	<style>
+		/* product page layout */
+		.product-full-grid { display:flex; gap:1rem; align-items:flex-start; flex-wrap:wrap; }
+		.pf-gallery { flex:1 1 48%; }
+		.pf-meta { flex:1 1 44%; }
+		.product-main-img, .product-page .product-main-img { width:100%; border-radius:8px; max-height:600px; object-fit:cover; }
+		.product-thumbs, .product-page .product-thumbs { display:flex; gap:0.5rem; margin-top:0.5rem; }
+		.product-thumbs .thumb { width:64px; height:80px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid transparent; }
+		.swatch { width:34px; height:34px; border-radius:50%; border:2px solid rgba(255,255,255,0.6); box-shadow:0 2px 6px rgba(11,27,61,0.08); cursor:pointer; }
+		.swatch.selected { outline:3px solid rgba(30,95,155,0.12); transform:scale(1.05); }
+
+		/* availability & misc */
+		.product-availability { font-weight:700; margin-top:0.5rem; }
+		.product-availability.out { color:#ef4444; }
+
+		/* related */
+		.related-track { display:flex; gap:0.75rem; overflow-x:auto; padding-bottom:0.5rem; }
+		.related-card { width:140px; min-width:140px; background:#fff; border-radius:10px; padding:0.5rem; text-align:center; box-shadow:var(--shadow-sm); cursor:pointer; }
+		.related-card img { width:100%; height:100px; object-fit:cover; border-radius:8px; margin-bottom:0.5rem; }
+
+		/* checkout */
+		.checkout-wrap .order-review { margin-bottom:1rem; }
+		.checkout-wrap .cart-items { list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem; }
+		.checkout-wrap .cart-item { display:flex; gap:0.75rem; align-items:center; background:#fff; padding:0.5rem; border-radius:8px; box-shadow:var(--shadow-sm); }
+		.checkout-wrap .cart-item img { width:64px; height:80px; object-fit:cover; border-radius:6px; }
+		.checkout-wrap label { display:block; margin:0.5rem 0; }
+		.checkout-wrap input { width:100%; padding:0.5rem; border-radius:6px; border:1px solid #e6eef6; }
+
+		/* small helpers */
+		.product-badge-right { background:linear-gradient(90deg,#2C9FAD,#1E5F9B); color:#fff; padding:6px 10px; border-radius:10px; display:inline-block; font-weight:700; margin-bottom:0.5rem; }
+		.product-features { list-style:disc; padding-left:1rem; margin-top:0.5rem; color:var(--neutral-700); }
+		.product-meta-row { display:flex; gap:1rem; margin-top:0.75rem; color:var(--neutral-500); font-size:0.95rem; }
+		.success { background:#ECFDF5; color:#065f46; padding:0.8rem; border-radius:8px; font-weight:700; }
+
+		/* Features section (new styles) */
+		.why-choose { background:#f9f9f9; padding:2rem 0; }
+		.why-title { text-align:center; margin-bottom:1.5rem; }
+		.why-grid { display:grid; grid-template-columns:1fr 350px; gap:2rem; }
+		.why-main { display:flex; flex-direction:column; }
+		.lead { font-size:1.1rem; margin-bottom:1rem; }
+		.benefits-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; margin:1.5rem 0; }
+		.benefit { background:#fff; border-radius:8px; padding:1.25rem; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; }
+		.benefit h4 { margin:0.5rem 0; font-size:1.1rem; }
+		.why-cta { margin-top:1rem; display:flex; gap:1rem; }
+		.why-side { background:#fff; border-radius:8px; padding:1.5rem; box-shadow:var(--shadow-sm); }
+		.stat-row { display:flex; justify-content:space-between; margin:1rem 0; }
+		.stat { text-align:center; }
+		.stat-number { font-size:1.5rem; font-weight:700; color:#1E5F9B; }
+		.side-cta { margin-top:1rem; }
+
+		/* Benefit hover effects */
+		.benefit { position:relative; overflow:visible; transition: transform .26s ease, box-shadow .26s ease; }
+		.benefit:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(11,27,61,0.12); }
+		.benefit .benefit-body { transition: transform .26s ease, opacity .26s ease; }
+		.benefit .benefit-overlay {
+			display:block;
+			position:absolute;
+			inset:0;
+			background: linear-gradient(180deg, rgba(30,95,155,0.03), rgba(20,60,100,0.02));
+			border-radius:8px;
+			opacity:0;
+			pointer-events:none;
+			transition: opacity .26s ease;
+		}
+		.benefit:hover .benefit-overlay { opacity:1; }
+
+		/* subtle icon motion on hover */
+		.benefit .icon svg { transition: transform .36s cubic-bezier(.2,.8,.2,1); }
+		.benefit:hover .icon svg { transform: translateY(-4px) rotate(-6deg); }
+
+		/* 3D model container in the side panel */
+		.model-container { display:block; width:100%; height:230px; border-radius:8px; overflow:hidden; background: linear-gradient(180deg,#fafcff,#f5fbff); display:flex; align-items:center; justify-content:center; position:relative; }
+		.model-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:var(--neutral-400); font-size:0.95rem; padding:1rem; text-align:center; }
+		.model-controls { display:flex; gap:.5rem; margin-top:.6rem; justify-content:center; }
+
+		/* model-viewer sizing */
+		.model-viewer-el { width:100%; height:100%; background:transparent; }
+
+		/* responsive tweak */
+		@media (max-width:900px) {
+			.why-grid { grid-template-columns:1fr; }
+			.model-container { height:220px; }
+		}
+
+		/* Product card improvements */
+		.product-card { transition: transform .22s ease, box-shadow .22s ease; border-radius:12px; overflow:hidden; background:linear-gradient(180deg,#fff,#fbfdff); }
+		.product-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(11,27,61,0.08); }
+
+		/* Add-to-cart button focus/active */
+		.add-to-cart-btn { transition: transform .12s ease, box-shadow .12s ease; }
+		.add-to-cart-btn:active { transform: translateY(1px) scale(.995); }
+
+		/* Fly-to-cart image */
+		.fly-img {
+	position:fixed;
+	width:64px;
+	height:80px;
+	object-fit:cover;
+	border-radius:8px;
+	z-index:12000;
+	pointer-events:none;
+	transition: transform .7s cubic-bezier(.2,.9,.2,1), opacity .45s linear;
+}
+
+		/* toast */
+		#toastContainer { position:fixed; top:90px; right:20px; z-index:13000; display:flex; flex-direction:column; gap:0.6rem; }
+		.toast {
+	background:#0ea5a9; color:#fff; padding:.7rem 1rem; border-radius:10px; box-shadow:0 8px 30px rgba(11,27,61,0.12);
+	font-weight:600; opacity:0; transform:translateY(-8px); transition:opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity:1; transform:translateY(0); }
+
+		/* small badge animation */
+		.cart-badge { transition: transform .18s ease; }
+		.cart-badge.bump { transform: scale(1.24); }
+
+		/* responsive tweaks */
+		@media (max-width:720px) {
+	.fly-img { width:48px; height:60px; }
+	.product-thumbs .thumb { width:48px; height:64px; }
+}
+	</style>
+
+	<!-- Insert: mobile sidebar + footer styles -->
+	<style>
+/* Mobile footer & sidebar styles */
+#mobileFooter {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 64px;
+	background: linear-gradient(180deg,#fff,#f7fbff);
+	border-top:1px solid #e6eef6;
+	display: none; /* shown only on small screens */
+	align-items: center;
+	justify-content: space-around;
+	z-index: 14000;
+	padding: 0 8px;
+	box-shadow: 0 -8px 24px rgba(11,27,61,0.06);
+}
+.mf-button {
+	flex: 1 1 auto;
+	min-width: 0;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	gap:4px;
+	padding:6px 4px;
+	color:var(--neutral-700);
+	font-size:12px;
+	text-decoration:none;
+}
+.mf-button .icon { font-size:18px; line-height:1; }
+.mf-button:active { transform: translateY(1px); }
+
+/* Sidebar (off-canvas from right for RTL) */
+#mobileOverlay {
+	position:fixed; inset:0; background:rgba(3,7,18,0.45); opacity:0; visibility:hidden; transition:opacity .22s ease; z-index:14500;
+}
+#mobileOverlay.open { opacity:1; visibility:visible; }
+
+#mobileSidebar {
+	position:fixed; top:0; bottom:0; right:-320px; width:320px; max-width:85vw;
+	background:#fff; box-shadow: -12px 0 30px rgba(11,27,61,0.12); z-index:14600;
+	transition:right .28s cubic-bezier(.2,.9,.2,1);
+	display:flex; flex-direction:column; padding:1rem;
+}
+#mobileSidebar.open { right:0; }
+
+/* sidebar header */
+#mobileSidebar .ms-header { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.6rem; }
+#mobileSidebar h4 { margin:0; font-size:1rem; }
+.ms-close { background:transparent; border:0; font-size:20px; cursor:pointer; }
+
+/* section links */
+.ms-links { display:flex; flex-direction:column; gap:.45rem; margin-top:.6rem; }
+.ms-links a { display:flex; gap:.6rem; align-items:center; padding:.65rem .75rem; border-radius:8px; color:var(--neutral-800); text-decoration:none; background:linear-gradient(180deg,#fff,#fbfdff); box-shadow:var(--shadow-sm); }
+.ms-links a .ms-icon { width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; background:#f3fcff; border-radius:8px; }
+
+/* quick CTA */
+.ms-cta { margin-top:auto; display:flex; gap:.5rem; }
+.ms-cta .btn { flex:1; }
+
+/* show mobile footer only on small screens */
+@media (max-width:900px) {
+	#mobileFooter { display:flex; }
+	footer { display:none; } /* hide desktop footer on small screens to avoid duplication */
+}
+	</style>
+>>>>>>> 3fe97e82e3cd64727ab098fd72e39e26029a3927
 </head>
 <body>
 	<!-- Header -->
@@ -79,6 +274,7 @@
 		</div>
 	</section>
 
+<<<<<<< HEAD
 	<!-- ===== Product Categories Section ===== -->
 <section class="section categories-section">
     <div class="container">
@@ -113,6 +309,12 @@
 <section class="section" id="products">
 	<div class="container">
 		<h2 class="section-title">جميع المنتجات</h2>
+=======
+	<!-- Products: dynamic controls + grid -->
+<section class="section" id="products">
+	<div class="container">
+		<h2 class="section-title">منتجاتنا المميزة</h2>
+>>>>>>> 3fe97e82e3cd64727ab098fd72e39e26029a3927
 
 		<!-- Controls: Search / Sort / Filters -->
 		<div class="products-controls">
@@ -121,6 +323,7 @@
 			</div>
 
 			<div class="filters-wrap">
+<<<<<<< HEAD
                 <!-- Sort dropdown remains -->
                 <div class="filter-group">
                     <label for="sortSelect">الترتيب حسب</label>
@@ -156,6 +359,26 @@
                     </div>
                 </div>
             </div>
+=======
+				<select id="sortSelect" aria-label="ترتيب">
+					<option value="featured">المميزة</option>
+					<option value="price-asc">السعر: من الأقل</option>
+					<option value="price-desc">السعر: من الأعلى</option>
+					<option value="rating-desc">الأعلى تقييماً</option>
+				</select>
+
+				<select id="colorFilter" aria-label="فلتر اللون">
+					<option value="">كل الألوان</option>
+					<!-- خيارات الألوان تُملأ ديناميكياً -->
+				</select>
+
+				<div class="price-range">
+					<input id="priceMin" type="number" placeholder="أدنى" min="0" />
+					<span class="sep">—</span>
+					<input id="priceMax" type="number" placeholder="أعلى" min="0" />
+				</div>
+			</div>
+>>>>>>> 3fe97e82e3cd64727ab098fd72e39e26029a3927
 		</div>
 
 		<!-- Products Grid (rendered by JS) -->
@@ -229,6 +452,7 @@
 	</div>
 </section>
 
+<<<<<<< HEAD
     <!-- Features: professional "Why choose" section (refactored) -->
     <section class="section why-choose" aria-labelledby="why-title">
         <div class="container">
@@ -289,6 +513,97 @@
                     <div class="trust-number">30-Day</div>
                     <div class="trust-label">ضمان الجودة</div>
                 </div>
+=======
+    <!-- Features: professional "Why choose" section (replaced) -->
+    <section class="section why-choose" aria-labelledby="why-title">
+        <div class="container">
+            <h2 id="why-title" class="section-title">لماذا تختار Scrubio.eg؟</h2>
+
+            <div class="why-grid">
+                <div class="why-main">
+                    <p class="lead">
+                        ملابس طبية مصمّمة للعمل الحقيقي — مريحة طوال اليوم، عملية، وتتميّز بجودة صناعية. نوفّر حلولاً فردية ومؤسسية تلائم احتياجات الطواقم الطبية.
+                    </p>
+
+                    <div class="benefits-grid" role="list">
+                        <article class="benefit" role="listitem">
+                            <div class="icon"> <!-- SVG icon --> 
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18" stroke="#1E5F9B" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <div class="benefit-body">
+                                <h4>تصميم عملي معتمد</h4>
+                                <p class="muted">تصاميم مجرّبة مع محترفين لتحسين الحركة والراحة أثناء العمل.</p>
+                            </div>
+                        </article>
+
+                        <article class="benefit" role="listitem">
+                            <div class="icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#1E5F9B" stroke-width="2"/></svg>
+                            </div>
+                            <div class="benefit-body">
+                                <h4>أقمشة أداء عالي</h4>
+                                <p class="muted">مقاومة للميكروبات، سريعة التجفيف، ومصمّمة لتحمّل الغسيل المتكرر.</p>
+                            </div>
+                        </article>
+
+                        <article class="benefit" role="listitem">
+                            <div class="icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16" stroke="#1E5F9B" stroke-width="2"/></svg>
+                            </div>
+                            <div class="benefit-body">
+                                <h4>معايير تصنيع صارمة</h4>
+                                <p class="muted">فحوصات جودة لكل دفعة لضمان تناسق الخياطة والمتانة.</p>
+                            </div>
+                        </article>
+
+                        <article class="benefit" role="listitem">
+                            <div class="icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20" stroke="#1E5F9B" stroke-width="2"/></svg>
+                            </div>
+                            <div class="benefit-body">
+                                <h4>حلول مخصصة للمؤسسات</h4>
+                                <p class="muted">حزم ألوان، شعار مؤسسي، ومقاسات خاصة للفرق والهيئات الصحية.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="why-cta">
+                        <a class="btn-glass" href="#products">تصفح المنتجات</a>
+                        <a class="btn-outline" href="mailto:business@scrubio.eg">اطلب عرض للشركات</a>
+                        <div class="contact-small">أو اتصل: <strong>+20 123 456 7890</strong></div>
+                    </div>
+                </div>
+
+                <aside class="why-side" aria-labelledby="trust-title">
+                    <h3 id="trust-title">ثقة وشفافية</h3>
+                    <div class="stat-row">
+                        <div class="stat">
+                            <div class="stat-number">10K+</div>
+                            <div class="stat-label">عملاء</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">رضا العملاء</div>
+                        </div>
+                    </div>
+
+                    <!-- 3D model preview (lazy-loaded) -->
+                    <div class="model-container" id="modelContainer" aria-hidden="false" title="معاينة ثلاثية الأبعاد (انتظر التحميل عند المرور)">
+                        <div class="model-placeholder" id="modelPlaceholder">مرر المؤشر هنا لمعاينة نموذج ثلاثي الأبعاد للسكرب (بديل تفاعلي).</div>
+                    </div>
+                    <div class="model-controls" id="modelControls" aria-hidden="true" style="display:none;">
+                        <button class="btn-outline" id="modelToggleSpin">تشغيل/إيقاف دوران</button>
+                        <a class="btn-glass" href="?product=1">اطلع على المنتج</a>
+                    </div>
+                    
+                    <hr>
+                    <h4>ضمان الجودة</h4>
+                    <p class="muted">استبدال أو استرداد خلال 30 يوماً، وضمان ضد عيوب التصنيع.</p>
+                    <div class="side-cta">
+                        <a class="btn-glass full" href="mailto:business@scrubio.eg">طلب عرض مخصص</a>
+                    </div>
+                </aside>
+>>>>>>> 3fe97e82e3cd64727ab098fd72e39e26029a3927
             </div>
         </div>
     </section>
@@ -537,11 +852,101 @@
      استخدم روابط من الشكل ?product=ID لفتح صفحة المنتج داخل نفس الملف،
      و #checkout لفتح واجهة الخروج المدمجة. -->
 
+<<<<<<< HEAD
 
+=======
+    <!-- في نهاية الملف: تعريف بيانات المنتجات مضمّن داخل نفس الملف (بديل products-data.js) -->
+	<script>
+		// filepath: inline products data
+		const products = {
+			1: {
+				id: 1,
+				sku: "SCR-CLS-001",
+				name: "Classic Medical Scrub Top",
+				price: 34.99,
+				badge: "Best seller",
+				images: {
+					"كحلي": [
+						"https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1200&h=1500&fit=crop",
+						"https://images.unsplash.com/photo-1580281657527-5f0e7f0f7b68?w=800&h=1000&fit=crop"
+					],
+					"تيال": [
+						"https://images.unsplash.com/photo-1580281657527-5f0e7f0f7b68?w=1200&h=1500&fit=crop"
+					]
+				},
+				colors: [{ code: "#1E5F9B", name: "كحلي" }, { code: "#2C9FAD", name: "تيال" }],
+				sizes: ["S", "M", "L", "XL"],
+				description: "توب سكرب طبي كلاسيكي بتصميم عملي وقماش مريح مقاوم للتجاعيد، مناسب للوردية اليومية.",
+				features: ["قماش مضاد للميكروبات", "جيوب متعددة", "خياطة معززة"],
+				material: "بوليستر 65% + قطن 35%",
+				care: "غسيل آلي بارد، عدم التبييض، كي على حرارة منخفضة",
+				rating: 4.8,
+				reviews: 124,
+				stock: { "كحلي": { "S": 10, "M": 12, "L": 5, "XL": 2 }, "تيال": { "S": 4, "M": 6, "L": 0, "XL": 1 } },
+				related: [2,4]
+			},
+			2: {
+				id: 2,
+				sku: "SCR-SET-002",
+				name: "Professional Scrub Set",
+				price: 79.99,
+				images: {
+					"كحلي": ["https://images.unsplash.com/photo-1631217868285-f4c04f180d5c?w=1200&h=1500&fit=crop"],
+					"نعناع": ["https://images.unsplash.com/photo-1592878841018-0a655bd3f9a6?w=1200&h=1500&fit=crop"]
+				},
+				colors: [{ code: "#1E5F9B", name: "كحلي" }, { code: "#4CD4C8", name: "نعناع" }],
+				sizes: ["M", "L", "XL"],
+				description: "طقم سكرب احترافي بتشطيب مدروس وجيوب متعددة لتخزين الأدوات.",
+				features: ["قماش متين", "تصميم عملي", "قياسات مطابقة للمقاسات المهنية"],
+				material: "بوليستر 70% + قطن 30%",
+				care: "غسل لطيف، تجفيف منخفض الحرارة",
+				rating: 4.9,
+				reviews: 89,
+				stock: { "كحلي": { "M": 8, "L": 4, "XL": 3 }, "نعناع": { "M": 2, "L": 1, "XL": 0 } },
+				related: [1,3]
+			},
+			3: {
+				id: 3,
+				sku: "SCR-MEN-003",
+				name: "Men's V-Neck Scrub Top",
+				price: 29.99,
+				images: { "نباتي": ["https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1200&h=1500&fit=crop"] },
+				colors: [{ code: "#0B1B3D", name: "نباتي" }, { code: "#2C9FAD", name: "تيال" }],
+				sizes: ["S", "M", "L"],
+				description: "تيشرت V-Neck مريح للرجال مع قطع يسمح بحرية الحركة.",
+				features: ["قصة عريضة للحركة", "قماش سريع الجفاف"],
+				material: "بوليستر 60% + قطن 40%",
+				care: "غسيل آلي، تجفيف طبيعي",
+				rating: 4.5,
+				reviews: 56,
+				stock: { "نباتي": { "S": 5, "M": 7, "L": 3 }, "تيال": { "S": 2, "M": 3, "L": 0 } },
+				related: [2]
+			},
+			4: {
+				id: 4,
+				sku: "SCR-WOM-004",
+				name: "Women's Fitted Scrub Top",
+				price: 39.99,
+				images: { "فهري": ["https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?w=1200&h=1500&fit=crop"], "كحلي": ["https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1200&h=1500&fit=crop"] },
+				colors: [{ code: "#FF6B6B", name: "فهري" }, { code: "#1E5F9B", name: "كحلي" }],
+				sizes: ["XS", "S", "M", "L"],
+				description: "توب نسائي بقصة ضيقة تدعم الشكل مع مرونة في الحركة.",
+				features: ["قصة أنثوية", "خياطة مرنة"],
+				material: "بوليستر 65% + قطن 35%",
+				care: "غسيل لطيف، عدم التعرض لحرارة عالية",
+				rating: 4.7,
+				reviews: 91,
+				stock: { "فهري": { "XS": 3, "S": 5, "M": 2, "L": 1 }, "كحلي": { "XS": 1, "S": 2, "M": 0, "L": 0 } },
+				related: [1]
+			}
+		};
+	</script>
+>>>>>>> 3fe97e82e3cd64727ab098fd72e39e26029a3927
 
 	<!-- load main scripts (existing behavior) -->
 	<script src="scripts.js"></script>
 
+<<<<<<< HEAD
 
 
 
@@ -549,6 +954,386 @@
 
 
 
+=======
+	<!-- shim: إذا لم تكن addToCart معرفة (احتياطي)، عرف نسخة بسيطة تستخدم localStorage وتحدّث الواجهة -->
+	<script>
+	// filepath: c:\Users\lab\OneDrive\Desktop\اسكربكوا بالعربي\scrubio-eg-complete.html (shim)
+	if (typeof window.addToCart !== 'function') {
+		window.addToCart = function(productId, options = {}) {
+			try {
+				const prod = (window.products && window.products[productId]) ? window.products[productId] : null;
+				const color = options.color || (prod && prod.colors && prod.colors[0] && prod.colors[0].name) || '';
+				const size = options.size || (prod && prod.sizes && prod.sizes[0]) || '';
+				const quantity = Math.max(1, Number(options.quantity || 1));
+				const cart = JSON.parse(localStorage.getItem('cartItems')||'[]');
+				const existing = cart.find(i => i.id === productId && i.color === color && i.size === size);
+				if (existing) existing.quantity = (existing.quantity || 1) + quantity;
+				else cart.push({ id: productId, name: prod ? prod.name : 'منتج', price: prod ? prod.price : 0, image: prod ? ((prod.images && Object.values(prod.images)[0] && Object.values(prod.images)[0][0]) || '') : '', color, size, quantity });
+				localStorage.setItem('cartItems', JSON.stringify(cart));
+				// update UI and show modal
+				try { updateCartUI(); } catch(e) {}
+				try { openCartModal(); } catch(e) {}
+				// try to call centralized functions if available
+				try { if (window.updateBadge) window.updateBadge(); } catch(e){}
+				try { if (window.renderCart) window.renderCart(); } catch(e){}
+				// small native fallback toast
+				if (window.showToast) window.showToast('تمت الإضافة إلى السلة');
+				else {
+					// silent fallback (avoid blocking alerts)
+					console.info('تمت الإضافة إلى السلة');
+				}
+			} catch (err) {
+				console.error('addToCart shim error', err);
+			}
+		};
+	}
+	</script>
+
+	<!-- إضافة دوال واجهة السلة المحلية: تحديث الشارة وفتح مودال السلة -->
+	<script>
+	// update badge and (optionally) call global renderCart
+	function updateCartUI(){
+		try {
+			const cart = JSON.parse(localStorage.getItem('cartItems')||'[]');
+			const badge = document.getElementById('cartBadge');
+			if (badge) badge.textContent = cart.reduce((s,i)=>s + (i.quantity||0), 0);
+			// call global renderCart if exists (keeps panel in sync)
+			if (typeof window.renderCart === 'function') {
+				try { window.renderCart(); } catch(e){/* ignore */ }
+			}
+		} catch(e) { console.error(e); }
+	}
+
+	// populate and open cart modal
+	function openCartModal(){
+		const modal = document.getElementById('cartModal');
+		if (!modal) return;
+		const list = document.getElementById('cartItemsList');
+		const totalEl = document.getElementById('cartTotal');
+		const empty = document.getElementById('cartEmpty');
+		if (!list || !totalEl || !empty) return;
+
+		const cart = JSON.parse(localStorage.getItem('cartItems')||'[]');
+		list.innerHTML = '';
+		if (!cart.length){
+			empty.style.display = 'block';
+			totalEl.textContent = '$0.00';
+		} else {
+			empty.style.display = 'none';
+			let total = 0;
+			cart.forEach(item => {
+				total += item.price * (item.quantity||1);
+				const li = document.createElement('li');
+				li.className = 'cart-item';
+				li.innerHTML = `
+					<img src="${item.image || ''}" alt="${item.name}" />
+					<div>
+						<strong>${item.name}</strong>
+						<div>${item.color || ''} • ${item.size || ''}</div>
+						<div>${item.quantity} × $${(item.price||0).toFixed(2)}</div>
+					</div>
+				`;
+				list.appendChild(li);
+			});
+			totalEl.textContent = `$${total.toFixed(2)}`;
+		}
+
+		// show modal
+		modal.hidden = false;
+		// ensure overlay/close work
+		const overlay = modal.querySelector('.cart-overlay');
+		if (overlay) {
+			overlay.addEventListener('click', ()=> { modal.hidden = true; }, { once: true });
+		}
+		const closeBtn = document.getElementById('closeCart');
+		if (closeBtn) {
+			// remove previous listeners by cloning to avoid duplicates
+			const nb = closeBtn.cloneNode(true);
+			closeBtn.parentNode.replaceChild(nb, closeBtn);
+			nb.addEventListener('click', ()=> modal.hidden = true);
+		}
+		// animate badge
+		const badge = document.getElementById('cartBadge');
+		if (badge) { badge.classList.add('bump'); setTimeout(()=> badge.classList.remove('bump'), 450); }
+		// set aria-expanded
+		const cartBtn = document.getElementById('cartBtn');
+		if (cartBtn) cartBtn.setAttribute('aria-expanded','true');
+	}
+
+	// sync on load
+	document.addEventListener('DOMContentLoaded', updateCartUI);
+</script>
+
+    <!-- ===== product page behavior + single-file checkout (مضمن داخل نفس الملف) ===== -->
+	<script>
+		// product-page behavior (renders product page when URL has ?product=ID or hash #product=ID)
+		(function(){
+			// helper
+			function qsParam(name){ try{ const u = new URL(location.href); return u.searchParams.get(name); }catch(e){ return null; } }
+			function renderStars(r){ r = Number(r)||0; let full=Math.floor(r), half=(r-full)>=0.5; let out=''; for(let i=0;i<full;i++) out+='★'; if(half) out+='☆'; for(let i=full+(half?1:0); i<5;i++) out+='☆'; return '<span class=\"stars-inline\">'+out+'</span>'; }
+			function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+			const pid = Number(qsParam('product') || new URL(location.href).hash.split('=')[1] || 0);
+			if(!pid) return; // nothing to render (main page)
+
+			// build a simple product page area replacing main content
+			const main = document.querySelector('main') || document.body;
+			// create container if not exist
+			let container = document.getElementById('singleProductContainer');
+			if(!container){
+				container = document.createElement('div');
+				container.id = 'singleProductContainer';
+				container.style.padding = '2rem';
+				main.insertAdjacentElement('afterend', container);
+			}
+			const p = products[pid];
+			if(!p){
+				container.innerHTML = '<p>المنتج غير موجود.</p>';
+				return;
+			}
+
+			container.innerHTML = `
+				<article class="product-page container" style="padding:1rem 2rem; background:#fff; border-radius:12px; box-shadow:var(--shadow-sm); margin-top:1rem;">
+					<h1>${escapeHtml(p.name)}</h1>
+					<div class="product-full-grid">
+						<div class="pf-gallery">
+							<img id="pfMainImg" class="product-main-img" src="${escapeHtml(Object.values(p.images)[0][0]||'')}" alt="${escapeHtml(p.name)}"/>
+							<div id="pfThumbs" class="product-thumbs"></div>
+						</div>
+						<aside class="pf-meta">
+							<div class="product-badge-right">${escapeHtml(p.badge||'')}</div>
+							<div class="product-modal-rating">${renderStars(p.rating)} <span class="modal-reviews">${p.reviews} مراجعة</span></div>
+							<div class="product-price">$${p.price.toFixed(2)}</div>
+							<div class="product-sku">SKU: ${escapeHtml(p.sku)}</div>
+							<p class="product-desc">${escapeHtml(p.description)}</p>
+
+							<div class="option-group"><label>اللون</label><div id="pfSwatches" class="color-swatches"></div></div>
+							<div class="option-group"><label>المقاس</label><select id="pfSize"></select></div>
+							<div class="option-group"><label>الكمية</label><input id="pfQty" type="number" min="1" value="1" /></div>
+							<div id="pfAvail" class="product-availability"></div>
+
+							<div style="margin-top:0.8rem;">
+								<button id="pfAdd" class="btn-glass">أضف للسلة</button>
+								<button id="pfBuy" class="btn-outline">الدفع الآن</button>
+							</div>
+
+							<ul class="product-features" id="pfFeatures"></ul>
+							<div class="product-meta-row"><div><strong>المادة:</strong> ${escapeHtml(p.material)}</div><div><strong>العناية:</strong> ${escapeHtml(p.care)}</div></div>
+						</aside>
+					</div>
+				</article>
+			`;
+
+			// wire interactions
+			const pfMain = document.getElementById('pfMainImg');
+			const pfThumbs = document.getElementById('pfThumbs');
+			const pfSwatches = document.getElementById('pfSwatches');
+			const pfSize = document.getElementById('pfSize');
+			const pfQty = document.getElementById('pfQty');
+			const pfAvail = document.getElementById('pfAvail');
+			const pfAdd = document.getElementById('pfAdd');
+			const pfBuy = document.getElementById('pfBuy');
+			const pfFeatures = document.getElementById('pfFeatures');
+
+			let currentColor = (p.colors && p.colors[0] && p.colors[0].name) || Object.keys(p.images)[0];
+
+			function renderThumbs(color){
+				pfThumbs.innerHTML = '';
+				const imgs = p.images[color] || Object.values(p.images)[0] || [];
+				imgs.forEach(src=>{
+					const im = document.createElement('img'); im.src = src; im.className = 'thumb';
+					im.addEventListener('click', ()=> pfMain.src = src);
+					pfThumbs.appendChild(im);
+				});
+			}
+			renderThumbs(currentColor);
+			pfMain.src = (p.images[currentColor]||Object.values(p.images)[0])[0] || '';
+
+			// swatches
+			(p.colors||[]).forEach((c,i)=>{
+				const b = document.createElement('button');
+				b.className = 'swatch'; b.style.background = c.code; b.title = c.name; b.dataset.color = c.name;
+				b.addEventListener('click', ()=>{
+					pfSwatches.querySelectorAll('.swatch').forEach(s=>s.classList.remove('selected'));
+					b.classList.add('selected');
+					currentColor = c.name;
+					renderThumbs(currentColor);
+					pfMain.src = (p.images[currentColor] && p.images[currentColor][0]) || pfMain.src;
+					updateAvail();
+				});
+				if(i===0) b.classList.add('selected');
+				pfSwatches.appendChild(b);
+			});
+
+			// sizes
+			(p.sizes||[]).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; pfSize.appendChild(o); });
+
+			// features
+			(p.features||[]).forEach(f => { const li = document.createElement('li'); li.textContent = f; pfFeatures.appendChild(li); });
+
+			function updateAvail(){
+				const size = pfSize.value;
+				const stockForColor = (p.stock && p.stock[currentColor]) || {};
+				const available = stockForColor[size] || 0;
+				if(available > 0){ pfAvail.textContent = `متوفر: ${available}`; pfAvail.classList.remove('out'); }
+				else { pfAvail.textContent = `غير متوفر حالياً`; pfAvail.classList.add('out'); }
+			}
+			pfSize.addEventListener('change', updateAvail);
+			updateAvail();
+
+			// add to cart (centralized)
+			pfAdd.addEventListener('click', ()=>{
+				const size = pfSize.value;
+				const qty = Math.max(1, Number(pfQty.value)||1);
+				// prefer centralized function
+				if (typeof window.addToCart === 'function') {
+					window.addToCart(p.id, { color: currentColor, size, quantity: qty });
+				} else {
+					// fallback (should be covered by shim)
+					const cart = JSON.parse(localStorage.getItem('cartItems')||'[]');
+					const exists = cart.find(i=>i.id===p.id && i.color===currentColor && i.size===size);
+					if(exists) exists.quantity = (exists.quantity||1) + qty;
+					else cart.push({ id: p.id, name: p.name, price: p.price, image: (p.images[currentColor]||Object.values(p.images)[0])[0], color: currentColor, size, quantity: qty });
+					localStorage.setItem('cartItems', JSON.stringify(cart));
+					try{ if(window.updateBadge) window.updateBadge(); }catch(e){}
+					try{ if(window.showToast) window.showToast('تمت الإضافة إلى السلة'); else alert('تمت الإضافة إلى السلة'); }catch(e){}
+				}
+			});
+			pfBuy.addEventListener('click', ()=> { pfAdd.click(); location.href = location.pathname + '#checkout'; });
+		})();
+	</script>
+
+	<!-- checkout handling inside same file (listens to hash #checkout) -->
+	<script>
+		(function(){
+			function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+			function renderCheckoutArea(){
+				// simple checkout area appended below main
+				const hash = location.hash.replace('#','');
+				if(hash !== 'checkout') return;
+				// ensure wrapper
+				let wrap = document.getElementById('inlineCheckoutWrap');
+				if(!wrap){
+					wrap = document.createElement('div');
+					wrap.id = 'inlineCheckoutWrap';
+					wrap.className = 'container checkout-wrap';
+					wrap.style.padding = '1.25rem';
+					document.body.appendChild(wrap);
+				}
+				const cart = JSON.parse(localStorage.getItem('cartItems')||'[]');
+				if(!cart.length){
+					wrap.innerHTML = '<p>سلة التسوق فارغة. <a href="#products">ابدأ بالتسوق</a></p>';
+					return;
+				}
+				let total = cart.reduce((s,i)=>s + (i.price*(i.quantity||1)),0);
+				wrap.innerHTML = `
+					<section class="order-review">
+						<h2>مراجعة الطلب</h2>
+						<ul class="cart-items">${cart.map(item=>`<li class="cart-item"><img src="${escapeHtml(item.image)}" /><div><strong>${escapeHtml(item.name)}</strong><div>${escapeHtml(item.color)} • ${escapeHtml(item.size)}</div><div>${item.quantity} × $${item.price.toFixed(2)}</div></div></li>`).join('')}</ul>
+						<div class="order-total"><strong>الإجمالي:</strong> $${total.toFixed(2)}</div>
+					</section>
+
+					<section class="checkout-form">
+						<h2>تفاصيل الفاتورة</h2>
+						<label>الاسم الكامل<input id="cfName" type="text" required></label>
+						<label>البريد الإلكتروني<input id="cfEmail" type="email"></label>
+						<label>العنوان<input id="cfAddress" type="text"></label>
+						<button id="payBtn" class="btn-glass">محاكاة الدفع</button>
+					</section>
+					<div id="payResult"></div>
+				`;
+				document.getElementById('payBtn').addEventListener('click', ()=>{
+					const btn = document.getElementById('payBtn');
+					btn.disabled = true; btn.textContent = 'جارٍ الدفع...';
+					setTimeout(()=> {
+						localStorage.removeItem('cartItems');
+						document.getElementById('payResult').innerHTML = '<div class="success">تمت عملية الشراء بنجاح! شكراً لطلبك.</div><p><a href="#products">العودة للمتجر</a></p>';
+						btn.style.display='none';
+						// update badge if function exists
+						try{ if(window.updateBadge) window.updateBadge(); }catch(e){}
+					}, 1300);
+				});
+			}
+			window.addEventListener('hashchange', renderCheckoutArea, false);
+			// initial if already #checkout
+			document.addEventListener('DOMContentLoaded', renderCheckoutArea);
+		})();
+	</script>
+
+	<!-- إضافة سكربت صغير في أسفل الملف (بعد scripts.js وداخل body) لمعالجة التفاعلات و lazy-load للـ 3D -->
+	<script>
+/* filepath: c:\Users\lab\OneDrive\Desktop\اسكربكوا بالعربي\scrubio-eg-complete.html (追加 JS) */
+(function(){
+	// Lazy-load <model-viewer> when user hovers the model container
+	const modelContainer = document.getElementById('modelContainer');
+	const placeholder = document.getElementById('modelPlaceholder');
+	const modelControls = document.getElementById('modelControls');
+	let modelLoaded = false;
+	let spinning = true;
+	let modelViewerEl = null;
+
+	function loadModelViewer() {
+		if (modelLoaded) return;
+		modelLoaded = true;
+		// load model-viewer script
+		const s = document.createElement('script');
+		s.src = 'https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js';
+		s.onload = () => {
+			// insert model-viewer element (replace placeholder)
+			// NOTE: replace src with your real .glb scrub model when available
+			const mv = document.createElement('model-viewer');
+			mv.setAttribute('src', 'https://modelviewer.dev/shared-assets/models/Astronaut.glb');
+			mv.setAttribute('camera-controls', '');
+			mv.setAttribute('interaction-prompt', 'auto');
+			mv.setAttribute('ar', '');
+			mv.className = 'model-viewer-el';
+			mv.style.width = '100%';
+			mv.style.height = '100%';
+			// start with auto-rotate
+			mv.setAttribute('auto-rotate', '');
+			mv.setAttribute('auto-rotate-delay', '1000');
+			modelContainer.innerHTML = '';
+			modelContainer.appendChild(mv);
+			modelViewerEl = mv;
+			// show controls
+			if (modelControls) { modelControls.style.display = 'flex'; modelControls.setAttribute('aria-hidden','false'); }
+		};
+		document.body.appendChild(s);
+	}
+
+	// hover / focus triggers
+	if (modelContainer) {
+		modelContainer.addEventListener('mouseenter', () => {
+			placeholder && (placeholder.textContent = 'جارٍ تحميل المعاينة ثلاثية الأبعاد…');
+			loadModelViewer();
+		});
+		modelContainer.addEventListener('focus', () => loadModelViewer());
+		// on mobile tap, also trigger
+		modelContainer.addEventListener('click', () => loadModelViewer());
+	}
+
+	// toggle spin control
+	const toggleBtn = document.getElementById('modelToggleSpin');
+	if (toggleBtn) {
+		toggleBtn.addEventListener('click', (e) => {
+			if (!modelViewerEl) return;
+			spinning = !spinning;
+			if (spinning) modelViewerEl.setAttribute('auto-rotate','');
+			else modelViewerEl.removeAttribute('auto-rotate');
+			toggleBtn.textContent = spinning ? 'إيقاف الدوران' : 'تشغيل الدوران';
+		});
+	}
+
+	// benefit hover: add small reveal effect with aria-live tooltip (for credibility)
+	document.querySelectorAll('.benefit').forEach(b => {
+		b.addEventListener('mouseenter', () => b.classList.add('is-hover'));
+		b.addEventListener('mouseleave', () => b.classList.remove('is-hover'));
+		b.addEventListener('focusin', () => b.classList.add('is-hover'));
+		b.addEventListener('focusout', () => b.classList.remove('is-hover'));
+	});
+})();
+</script>
+>>>>>>> 3fe97e82e3cd64727ab098fd72e39e26029a3927
 
 <!-- إضافة حاوية إشعارات للـ toast -->
 <!-- ضع هذا داخل <body> قرب نهاية الملف (قبل تحميل السكربتات) -->
@@ -587,4 +1372,8 @@
 </nav>
 
 </body>
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> 3fe97e82e3cd64727ab098fd72e39e26029a3927
